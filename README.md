@@ -1,6 +1,6 @@
 # China Town Uganda: website
 
-Clean China Town Uganda website: branches, real social media links (with logos) and a contact form. No sample items, prices or cart.
+Official-style website for China Town Uganda with branches, real social media links (with logos), a contact form and an example shop.
 
 Live site: https://doreenats232.github.io/china-town-clean/
 
@@ -12,8 +12,9 @@ Almost everything is in one file: `src/config.ts`
   Set `contactEmail` to the real China Town email and the "Send by email" buttons appear.
 - `SOCIALS`: TikTok, Instagram, Snapchat, X and YouTube links.
 - `BRANCHES`: branch names, addresses, status (`open` or `opening_soon`) and map coordinates.
-- `SHOW_SHOP`: this copy is set to `false`, so there are no items or cart.
+- `SHOW_SHOP`: `true` shows the example shop, `false` hides all items and the cart.
 
+Example products and prices are in `src/data/products.ts` (placeholders only).
 
 ## Run locally
 

@@ -55,7 +55,34 @@
   animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+.logo-draw .base {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: draw 2.2s 0.2s ease forwards;
+}
+.logo-draw .base:nth-child(2) { animation-delay: 0.7s; }
+.logo-draw .base:nth-child(3) { animation-delay: 1.2s; }
+.logo-draw .chase {
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: 100;
+  stroke: #fff;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.7));
+}
+.logo-draw .chase-0 { animation: sweep 4.2s 2.4s ease-in-out infinite; }
+.logo-draw .chase-1 { animation: sweep 4.2s 3.1s ease-in-out infinite reverse; }
+.logo-draw .chase-2 { animation: sweep 4.2s 3.8s ease-in-out infinite; }
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes sweep {
+  0% { stroke-dashoffset: 100; }
+  42% { stroke-dashoffset: 0; }
+  58% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -100; }
+}
 @media (prefers-reduced-motion: reduce) {
+  .logo-draw .base { animation: none; stroke-dashoffset: 0; }
+  .logo-draw .chase { animation: none; stroke-dashoffset: 100; }
   html {
     scroll-behavior: auto;
   }
@@ -63,3 +90,18 @@
     animation: none;
   }
 }
+
+/* ── Branch map (dark) ── */
+.leaflet-container { background: #0b0b10; font-family: inherit; }
+.ct-pin { position: relative; width: 34px; height: 34px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #e11d2e; border: 3px solid #fff; box-shadow: 0 6px 14px rgba(0,0,0,.6); transition: background .2s; }
+.ct-pin::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: #fff; }
+.ct-pin.soon { background: #6b7280; }
+.ct-pin.on { background: #ff2a3d; box-shadow: 0 0 0 7px rgba(255,42,61,.3), 0 6px 14px rgba(0,0,0,.6); animation: pinpulse 1.8s ease-out infinite; }
+@keyframes pinpulse { 50% { box-shadow: 0 0 0 14px rgba(255,42,61,0), 0 6px 14px rgba(0,0,0,.6); } }
+.ct-me { width: 18px; height: 18px; border-radius: 50%; background: #3b82f6; border: 3px solid #fff; box-shadow: 0 0 0 8px rgba(59,130,246,.3); }
+.route-flow { stroke-dasharray: 2 16; animation: flow 1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -18; } }
+.leaflet-control-zoom a { background: #1b1b22 !important; color: #fff !important; border-color: #33333d !important; }
+.leaflet-control-attribution { background: rgba(0,0,0,.55) !important; color: #aaa !important; }
+.leaflet-control-attribution a { color: #ddd !important; }
+@media (prefers-reduced-motion: reduce) { .route-flow, .ct-pin.on { animation: none; } }

@@ -29,7 +29,7 @@ export const BRAND = {
   hours: "Mon – Sun, 9:00 am – 9:00 pm",
   deliveryFeeUgx: 5000,
   freeDeliveryAboveUgx: 200000,
-  announcement: "Follow us for deals and new openings.",
+  announcement: "Free pickup at every branch. Follow us for deals and new openings.",
 };
 
 export type SocialId = "tiktok" | "instagram" | "snapchat" | "x" | "youtube";
@@ -61,6 +61,8 @@ export interface Branch {
   hours: string;
   status: BranchStatus;
   note?: string;
+  /** Photo file names inside public/branches/, e.g. ["lugogo-1.jpg"]. Empty = illustrated placeholder. */
+  photos?: string[];
   lat: number;
   lng: number;
 }
@@ -70,8 +72,8 @@ export const BRANCHES: Branch[] = [
     slug: "lugogo",
     name: "Lugogo Mall",
     area: "Lugogo",
-    address: "Lugogo By-Pass, Kampala",
-    phone: "0393 100 550",
+    address: "Lugogo Mall, Lugogo By-Pass, Kampala",
+    phone: "0759 878 110",
     hours: "Mon – Sun, 9:00 am – 9:00 pm",
     status: "open",
     note: "Our flagship branch.",
@@ -82,7 +84,7 @@ export const BRANCHES: Branch[] = [
     slug: "akamwesi",
     name: "Akamwesi Mall",
     area: "Kyebando",
-    address: "Gayaza Road, Kyebando, Kampala",
+    address: "179a Gayaza-Kampala Rd, Akamwesi Mall, Kyebando",
     phone: "0393 100 550",
     hours: "Mon – Sun, 9:00 am – 9:00 pm",
     status: "open",

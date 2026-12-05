@@ -1,18 +1,27 @@
 import { BRAND } from "../config";
 
-const MARK = ["M50 5 92 47 78 61", "M50 95 8 53 22 39", "M50 28 72 50 50 72 28 50Z"];
+/**
+ * The real China Town mark, redrawn from the shop sign: a square frame with an opening
+ * at the bottom and a maze-like "double arch" inside, turned 45 degrees into a diamond.
+ * Drawn in a 600-unit square, then rotated and fitted into a 100-unit box.
+ */
+const FRAME = { d: "M215 580H20V20H580V580H395", w: 40 };
+const MAZE = { d: "M130 300V130H248V472H370V130H472V300", w: 46 };
+const MARK = [FRAME, MAZE];
 
-/** The China Town maze-diamond mark. animate = draws itself, then light streaks chase along the lines. */
+/** animate = the mark draws itself, then a full white line keeps sweeping across it. */
 export function LogoMark({ className = "", animate = false, color = "currentColor" }: { className?: string; animate?: boolean; color?: string }) {
   return (
-    <svg viewBox="0 0 100 100" className={`${animate ? "logo-draw" : ""} ${className}`} fill="none" stroke={color} strokeWidth={animate ? 4 : 8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {MARK.map((d) => (
-        <path key={d} d={d} className="base" opacity={animate ? 0.6 : 1} />
-      ))}
-      {animate &&
-        MARK.map((d, i) => (
-          <path key={"c" + d} d={d} pathLength={100} className={`chase chase-${i}`} strokeWidth={5} />
+    <svg viewBox="0 0 100 100" className={`${animate ? "logo-draw" : ""} ${className}`} fill="none" stroke={color} strokeLinecap="butt" strokeLinejoin="miter" aria-hidden="true">
+      <g transform="translate(50 50) rotate(-45) scale(0.1133) translate(-300 -300)">
+        {MARK.map((m) => (
+          <path key={m.d} d={m.d} strokeWidth={m.w} pathLength={100} className="base" opacity={animate ? 0.6 : 1} />
         ))}
+        {animate &&
+          MARK.map((m, i) => (
+            <path key={"c" + m.d} d={m.d} strokeWidth={m.w} pathLength={100} className={`chase chase-${i}`} />
+          ))}
+      </g>
     </svg>
   );
 }

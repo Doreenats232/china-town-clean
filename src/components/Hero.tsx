@@ -1,5 +1,6 @@
 import { ArrowRight, BadgeCheck, MapPin, MessageCircle, ShieldCheck, Tag } from "lucide-react";
 import { LogoMark } from "./Logo";
+import { StoreBg } from "./StoreBg";
 import { BRAND, BRANCHES, SHOW_SHOP, waHref } from "../config";
 
 export function Hero() {
@@ -7,7 +8,9 @@ export function Hero() {
   const soonCount = BRANCHES.length - openCount;
 
   return (
-    <section id="top" className="relative scroll-mt-16 overflow-hidden bg-gradient-to-br from-brand-500 via-brand-600 to-brand-800 text-white">
+    <section id="top" className="relative scroll-mt-16 overflow-hidden bg-brand-800 text-white">
+      <StoreBg priority className="object-[50%_22%] md:object-[50%_30%]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-brand-900/80 via-brand-800/50 to-brand-800/80 md:bg-[linear-gradient(90deg,rgba(96,6,20,0.96)_0%,rgba(112,8,26,0.84)_40%,rgba(170,14,40,0.22)_100%)]" aria-hidden="true" />
       <div className="hero-grain absolute inset-0" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-white/10 blur-3xl" aria-hidden="true" />
 

@@ -7,7 +7,7 @@ export function LogoMark({ className = "", animate = false, color = "currentColo
   return (
     <svg viewBox="0 0 100 100" className={`${animate ? "logo-draw" : ""} ${className}`} fill="none" stroke={color} strokeWidth={animate ? 4 : 8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {MARK.map((d) => (
-        <path key={d} d={d} className="base" opacity={animate ? 0.3 : 1} />
+        <path key={d} d={d} className="base" opacity={animate ? 0.6 : 1} />
       ))}
       {animate &&
         MARK.map((d, i) => (

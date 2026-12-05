@@ -1,3 +1,4 @@
+import { StoreBg } from "./StoreBg";
 import { ArrowUpRight } from "lucide-react";
 import { SOCIALS } from "../config";
 import { SocialIcon, brandColor } from "./SocialIcon";
@@ -5,6 +6,8 @@ import { SocialIcon, brandColor } from "./SocialIcon";
 export function Socials() {
   return (
     <section id="socials" className="relative scroll-mt-16 overflow-hidden bg-ink py-20 text-white">
+      <StoreBg className="object-[50%_30%] opacity-30" />
+      <div className="absolute inset-0 bg-ink/70" aria-hidden="true" />
       <div className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-brand-600/25 blur-3xl" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">

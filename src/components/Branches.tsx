@@ -34,10 +34,10 @@ export function Branches() {
     if (!el.current || map.current) return;
     const m = L.map(el.current, { zoomControl: false, scrollWheelZoom: false }).setView([active.lat, active.lng], 12);
     L.control.zoom({ position: "bottomright" }).addTo(m);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-      subdomains: "abcd",
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
-      attribution: "© OpenStreetMap contributors © CARTO",
+      className: "dark-tiles",
+      attribution: "© OpenStreetMap contributors",
     }).addTo(m);
     routeLayer.current = L.layerGroup().addTo(m);
     BRANCHES.forEach((b) => {

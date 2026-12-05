@@ -105,3 +105,5 @@
 .leaflet-control-attribution { background: rgba(0,0,0,.55) !important; color: #aaa !important; }
 .leaflet-control-attribution a { color: #ddd !important; }
 @media (prefers-reduced-motion: reduce) { .route-flow, .ct-pin.on { animation: none; } }
+
+.dark-tiles { filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.92) saturate(0.55); }

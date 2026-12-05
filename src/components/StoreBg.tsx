@@ -11,7 +11,7 @@ export function StoreBg({ className = "", priority = false }: { className?: stri
       aria-hidden="true"
       decoding="async"
       {...(priority ? { fetchPriority: "high" as const } : { loading: "lazy" as const })}
-      className={`pointer-events-none absolute inset-0 h-full w-full select-none object-cover ${className}`}
+      className={`pointer-events-none absolute inset-x-0 top-0 w-full select-none object-cover ${className.includes("h-") ? "" : "h-full"} ${className}`}
     />
   );
 }

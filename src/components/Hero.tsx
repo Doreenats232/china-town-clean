@@ -9,14 +9,15 @@ export function Hero() {
 
   return (
     <section id="top" className="relative scroll-mt-16 overflow-hidden bg-brand-800 text-white">
-      <StoreBg priority className="object-[50%_22%] md:object-[50%_30%]" />
-      <div className="absolute inset-0 bg-gradient-to-b from-brand-900/80 via-brand-800/50 to-brand-800/80 md:bg-[linear-gradient(90deg,rgba(96,6,20,0.96)_0%,rgba(112,8,26,0.84)_40%,rgba(170,14,40,0.22)_100%)]" aria-hidden="true" />
+      <StoreBg priority className="h-[20rem] object-[50%_30%] md:h-full" />
+      <div className="absolute inset-x-0 top-0 h-[20rem] bg-gradient-to-b from-brand-900/20 via-transparent to-brand-800 md:hidden" aria-hidden="true" />
+      <div className="absolute inset-0 hidden md:block md:bg-[linear-gradient(90deg,rgba(96,6,20,0.9)_0%,rgba(112,8,26,0.74)_38%,rgba(170,14,40,0.06)_100%)]" aria-hidden="true" />
       <div className="hero-grain absolute inset-0" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-white/10 blur-3xl" aria-hidden="true" />
 
-      <div className="relative mx-auto grid max-w-7xl items-start gap-12 px-4 pb-20 pt-12 sm:px-6 md:grid-cols-12 md:pb-28 md:pt-20 lg:px-8">
+      <div className="relative mx-auto grid max-w-7xl items-start gap-12 px-4 pb-20 pt-[15rem] sm:px-6 md:grid-cols-12 md:pb-28 md:pt-20 lg:px-8">
         <div className="reveal md:col-span-7">
-          <LogoMark animate className="mb-5 h-44 w-44 text-white drop-shadow-[0_16px_30px_rgba(0,0,0,0.35)] sm:h-56 sm:w-56 md:h-72 md:w-72" />
+          <LogoMark animate className="mb-5 h-32 w-32 text-white drop-shadow-[0_16px_30px_rgba(0,0,0,0.35)] sm:h-56 sm:w-56 md:h-72 md:w-72" />
           <span className="inline-flex items-center gap-2 rounded-full bg-white/12 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] ring-1 ring-white/25">
             <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
             {openCount} open branches · {soonCount} opening soon
